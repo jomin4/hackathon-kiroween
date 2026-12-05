@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/*
+ * Theme: Candlelit Manor.
+ * Every theme color lives here as a CSS variable so a second theme
+ * (see docs/phase-2-backlog.md) can be added by overriding this block.
+ */
+:root {
+  --manor-bg-glow: #3a1d12;
+  --manor-bg: #1a0d08;
+  --manor-bg-deep: #080403;
+
+  --manor-panel: #24130c;
+  --manor-panel-deep: #120905;
+  --manor-border: #6b4423;
+
+  --manor-text: #f1dfc4;
+  --manor-text-muted: #d8b98a;
+
+  --manor-candle: #ff9a3c;
+  --manor-ink: #5a1a12;
+  --manor-warning: #c0392b;
+
+  --manor-parchment: #e9d3a4;
+  --manor-parchment-mid: #c9a970;
+  --manor-parchment-edge: #8a6a3a;
+}
+
+@theme inline {
+  --color-manor-bg-glow: var(--manor-bg-glow);
+  --color-manor-bg: var(--manor-bg);
+  --color-manor-bg-deep: var(--manor-bg-deep);
+  --color-manor-panel: var(--manor-panel);
+  --color-manor-panel-deep: var(--manor-panel-deep);
+  --color-manor-border: var(--manor-border);
+  --color-manor-text: var(--manor-text);
+  --color-manor-text-muted: var(--manor-text-muted);
+  --color-manor-candle: var(--manor-candle);
+  --color-manor-ink: var(--manor-ink);
+  --color-manor-warning: var(--manor-warning);
+  --color-manor-parchment: var(--manor-parchment);
+  --color-manor-parchment-mid: var(--manor-parchment-mid);
+  --color-manor-parchment-edge: var(--manor-parchment-edge);
+
+  --font-display: var(--font-manor-display);
+  --font-body: var(--font-manor-body);
+
+  --animate-flicker: flicker 3.2s ease-in-out infinite;
+  --animate-glow: glow 3.2s ease-in-out infinite;
+
+  @keyframes flicker {
+    0%,
+    100% {
+      transform: scale(1, 1) rotate(-1deg);
+      opacity: 1;
+    }
+    25% {
+      transform: scale(0.96, 1.05) rotate(1.5deg);
+      opacity: 0.92;
+    }
+    50% {
+      transform: scale(1.03, 0.97) rotate(-0.5deg);
+      opacity: 1;
+    }
+    75% {
+      transform: scale(0.98, 1.04) rotate(1deg);
+      opacity: 0.88;
+    }
+  }
+
+  @keyframes glow {
+    0%,
+    100% {
+      opacity: 0.55;
+    }
+    25% {
+      opacity: 0.42;
+    }
+    50% {
+      opacity: 0.6;
+    }
+    75% {
+      opacity: 0.38;
+    }
+  }
+}
+
+body {
+  background:
+    radial-gradient(
+      110% 90% at 50% 12%,
+      var(--manor-bg-glow) 0%,
+      var(--manor-bg) 50%,
+      var(--manor-bg-deep) 100%
+    )
+    fixed;
+  color: var(--manor-text);
+  font-family: var(--font-manor-body), Georgia, "Times New Roman", serif;
+}
+
+::selection {
+  background: var(--manor-candle);
+  color: var(--manor-bg-deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
