@@ -1,0 +1,165 @@
+<style>
+  .mk-wrap{margin:0 0 28px 0;cursor:pointer;border:2px solid transparent;border-radius:14px;padding:10px;transition:border-color .15s}
+  .mk-wrap.selected{border-color:#f5a524}
+  .mk-title{display:flex;gap:10px;align-items:baseline;margin:0 0 8px 4px}
+  .mk-title b{font-size:18px}
+  .mk-title span{opacity:.75;font-size:14px}
+  .mk{aspect-ratio:16/9;width:100%;border-radius:10px;overflow:hidden;display:grid;grid-template-rows:auto 1fr;font-family:Georgia,'Times New Roman',serif;position:relative}
+  .mk *{box-sizing:border-box}
+  .mk-top{display:flex;justify-content:space-between;align-items:center;padding:1.1% 1.6%;font-size:clamp(9px,1.05vw,14px);letter-spacing:.04em}
+  .mk-body{display:grid;grid-template-columns:7fr 3fr;gap:1%;padding:0 1.2% 1.2% 1.2%;min-height:0}
+  .mk-right{display:grid;grid-template-rows:1fr 1fr;gap:3%;min-height:0}
+  .pane{border-radius:8px;position:relative;overflow:hidden;min-height:0}
+  .tag{position:absolute;top:3%;left:3%;font-size:clamp(8px,.85vw,12px);padding:.25em .7em;border-radius:99px;letter-spacing:.08em;text-transform:uppercase}
+  .cam{display:flex;align-items:flex-end;justify-content:center}
+  .sil{width:34%;aspect-ratio:1/1.05;border-radius:50% 50% 12% 12%/60% 60% 12% 12%;margin-bottom:-4%;opacity:.55}
+  .cap{position:absolute;left:4%;right:4%;bottom:5%;padding:.7em 1em;border-radius:8px;font-size:clamp(9px,1.05vw,15px);line-height:1.45}
+  .cap small{display:block;opacity:.7;font-size:.8em;margin-bottom:.25em;letter-spacing:.08em;text-transform:uppercase}
+  .mic{position:absolute;right:3%;top:4%;display:flex;gap:3px;align-items:flex-end;height:9%}
+  .mic i{display:block;width:4px;border-radius:2px}
+  .ai{display:grid;grid-template-columns:38% 1fr;align-items:center;gap:4%;padding:9% 5% 4% 5%}
+  .ai svg{width:100%;height:auto}
+  .q{font-size:clamp(8px,.92vw,13px);line-height:1.45;padding:.7em .9em;border-radius:8px}
+  .q small{display:block;opacity:.7;font-size:.82em;margin-bottom:.3em;letter-spacing:.06em;text-transform:uppercase}
+  .map{display:flex;align-items:center;justify-content:center;padding:7% 3% 3% 3%}
+  .map svg{height:100%;aspect-ratio:1/1;max-width:100%}
+  .meter{display:inline-block;width:7em;height:.55em;border-radius:99px;vertical-align:middle;margin-left:.5em;overflow:hidden}
+  .meter i{display:block;height:100%;width:35%}
+
+  /* A: Moonlit graveyard */
+  .a{background:radial-gradient(120% 90% at 70% 0%,#2a2350 0%,#12102a 45%,#07060f 100%);color:#d9d4f5}
+  .a .mk-top{color:#b9b2e6}
+  .a .pane{background:linear-gradient(180deg,#1a1738,#0c0a1c);border:1px solid #3a3470;box-shadow:inset 0 0 40px rgba(120,100,255,.12)}
+  .a .tag{background:#2b2658;color:#cfc8ff}
+  .a .sil{background:#4a4480}
+  .a .cap{background:rgba(10,8,24,.78);border:1px solid #4a4480}
+  .a .mic i{background:#f5a524}
+  .a .q{background:#211d47;border:1px solid #4a4480}
+  .a .meter{background:#2b2658}.a .meter i{background:#8f7bff}
+  .a .fog{position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(0deg,rgba(170,160,255,.16),transparent);pointer-events:none}
+
+  /* B: Candlelit manor */
+  .b{background:radial-gradient(110% 90% at 30% 10%,#3a1d12 0%,#1a0d08 50%,#080403 100%);color:#f1dfc4}
+  .b .mk-top{color:#d8b98a}
+  .b .pane{background:linear-gradient(180deg,#24130c,#120905);border:1px solid #6b4423;box-shadow:inset 0 0 50px rgba(255,150,50,.10)}
+  .b .tag{background:#4a2a14;color:#f3d6a6}
+  .b .sil{background:#6b4423}
+  .b .cap{background:rgba(18,9,5,.8);border:1px solid #6b4423}
+  .b .mic i{background:#ff9a3c}
+  .b .q{background:#2e170d;border:1px solid #6b4423}
+  .b .meter{background:#4a2a14}.b .meter i{background:#c0392b}
+  .b .map{background:radial-gradient(circle at 50% 45%,#e9d3a4 0%,#c9a970 70%,#8a6a3a 100%)}
+  .b .map .tag{background:#5a3a1c;color:#f3d6a6}
+</style>
+
+<h2>면접 화면의 분위기, 어느 쪽이 가까운가요?</h2>
+<p class="subtitle">배치는 정하신 대로입니다: 왼쪽 내 캠 · 오른쪽 위 AI 면접관 · 오른쪽 아래 정사각형 지도. 두 시안은 분위기만 다릅니다. 마음에 드는 쪽을 클릭하고, 고칠 점은 터미널에 적어 주세요.</p>
+
+<!-- ============ A ============ -->
+<div class="mk-wrap" data-choice="a-moonlit-graveyard" onclick="toggleSelect(this)">
+  <div class="mk-title"><b>A. 달빛 묘지</b><span>차가운 남보라 밤, 호박색 등불. 통과할 때마다 길 위의 등불이 켜집니다.</span></div>
+  <div class="mk a">
+    <div class="mk-top">
+      <div>☾ &nbsp;DESTINATION: <b>AMAZON</b> · Backend · Java</div>
+      <div>QUESTION 3 / 7 &nbsp;·&nbsp; DREAD <span class="meter"><i></i></span></div>
+    </div>
+    <div class="mk-body">
+      <div class="pane cam">
+        <span class="tag">You · live</span>
+        <div class="mic"><i style="height:40%"></i><i style="height:85%"></i><i style="height:60%"></i><i style="height:100%"></i><i style="height:45%"></i></div>
+        <div class="sil"></div>
+        <div class="fog"></div>
+        <div class="cap"><small>● Listening — your answer</small>"A process has its own memory space, while threads share the memory of the process they belong to…"</div>
+      </div>
+      <div class="mk-right">
+        <div class="pane ai">
+          <span class="tag">The Interviewer</span>
+          <svg viewBox="0 0 100 110">
+            <path d="M15 105 V50 a35 35 0 0 1 70 0 V105 l-11 -9 -12 9 -12 -9 -12 9 -12 -9z" fill="#e9e6ff" opacity=".92"/>
+            <ellipse cx="38" cy="48" rx="6" ry="9" fill="#12102a"/><ellipse cx="62" cy="48" rx="6" ry="9" fill="#12102a"/>
+            <ellipse cx="50" cy="68" rx="5" ry="7" fill="#12102a"/>
+          </svg>
+          <div class="q"><small>Question 3</small>What is the difference between a process and a thread?</div>
+        </div>
+        <div class="pane map">
+          <span class="tag">The Path</span>
+          <svg viewBox="0 0 200 200">
+            <rect x="4" y="4" width="192" height="192" rx="8" fill="#0d0b20" stroke="#3a3470"/>
+            <path d="M30 170 H150 V120 H50 V70 H160 V34" fill="none" stroke="#4a4480" stroke-width="3" stroke-dasharray="5 5"/>
+            <path d="M30 170 H150 V120 H100" fill="none" stroke="#f5a524" stroke-width="3"/>
+            <!-- passed -->
+            <circle cx="30" cy="170" r="7" fill="#f5a524"/><circle cx="90" cy="170" r="7" fill="#f5a524"/><circle cx="150" cy="170" r="7" fill="#f5a524"/>
+            <!-- current -->
+            <circle cx="100" cy="120" r="11" fill="none" stroke="#f5a524" stroke-width="2"/><circle cx="100" cy="120" r="6" fill="#fff3d1"/>
+            <!-- ahead -->
+            <circle cx="50" cy="120" r="7" fill="#2b2658" stroke="#6a62b0"/><circle cx="50" cy="70" r="7" fill="#2b2658" stroke="#6a62b0"/><circle cx="110" cy="70" r="7" fill="#2b2658" stroke="#6a62b0"/>
+            <!-- tombstones -->
+            <path d="M168 150 v-12 a7 7 0 0 1 14 0 v12z" fill="#3a3470"/><path d="M22 100 v-10 a6 6 0 0 1 12 0 v10z" fill="#3a3470"/><path d="M120 150 v-9 a5 5 0 0 1 10 0 v9z" fill="#3a3470"/>
+            <!-- goal -->
+            <rect x="146" y="14" width="28" height="22" fill="#1f1b45" stroke="#f5a524"/><rect x="151" y="19" width="6" height="6" fill="#f5a524"/><rect x="163" y="19" width="6" height="6" fill="#f5a524"/>
+            <text x="160" y="48" font-size="8" fill="#f5a524" text-anchor="middle" font-family="Georgia">AMAZON</text>
+            <text x="30" y="188" font-size="7" fill="#b9b2e6" text-anchor="middle" font-family="Georgia">START</text>
+            <circle cx="36" cy="30" r="12" fill="#e9e6ff" opacity=".85"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ B ============ -->
+<div class="mk-wrap" data-choice="b-candlelit-manor" onclick="toggleSelect(this)">
+  <div class="mk-title"><b>B. 촛불 저택</b><span>따뜻하고 어두운 갈색, 낡은 양피지 지도. 통과할 때마다 지도에 잉크로 길이 그려집니다.</span></div>
+  <div class="mk b">
+    <div class="mk-top">
+      <div>✦ &nbsp;DESTINATION: <b>AMAZON</b> · Backend · Java</div>
+      <div>QUESTION 3 / 7 &nbsp;·&nbsp; DREAD <span class="meter"><i></i></span></div>
+    </div>
+    <div class="mk-body">
+      <div class="pane cam">
+        <span class="tag">You · live</span>
+        <div class="mic"><i style="height:40%"></i><i style="height:85%"></i><i style="height:60%"></i><i style="height:100%"></i><i style="height:45%"></i></div>
+        <div class="sil"></div>
+        <div class="cap"><small>● Listening — your answer</small>"A process has its own memory space, while threads share the memory of the process they belong to…"</div>
+      </div>
+      <div class="mk-right">
+        <div class="pane ai">
+          <span class="tag">The Interviewer</span>
+          <svg viewBox="0 0 100 110">
+            <rect x="8" y="6" width="84" height="98" rx="4" fill="none" stroke="#b8894a" stroke-width="5"/>
+            <rect x="15" y="13" width="70" height="84" fill="#170c07"/>
+            <path d="M30 52 a20 22 0 0 1 40 0 v10 q0 8 -8 9 v8 h-24 v-8 q-8 -1 -8 -9z" fill="#efe3c8"/>
+            <circle cx="42" cy="52" r="6" fill="#170c07"/><circle cx="58" cy="52" r="6" fill="#170c07"/>
+            <path d="M50 60 l-3 6 h6z" fill="#170c07"/>
+            <path d="M40 72 v6 M45 72 v6 M50 72 v6 M55 72 v6 M60 72 v6" stroke="#170c07" stroke-width="1.5"/>
+            <circle cx="42" cy="52" r="1.6" fill="#ff9a3c"/><circle cx="58" cy="52" r="1.6" fill="#ff9a3c"/>
+          </svg>
+          <div class="q"><small>Question 3</small>What is the difference between a process and a thread?</div>
+        </div>
+        <div class="pane map">
+          <span class="tag">The Map</span>
+          <svg viewBox="0 0 200 200">
+            <rect x="4" y="4" width="192" height="192" rx="3" fill="none" stroke="#6b4423" stroke-width="2"/>
+            <path d="M30 170 C70 185 120 150 150 165 C175 150 170 120 140 118 C100 115 70 135 50 112 C35 90 60 70 100 72 C135 74 160 60 160 36" fill="none" stroke="#8a6a3a" stroke-width="2" stroke-dasharray="3 5"/>
+            <path d="M30 170 C70 185 120 150 150 165 C175 150 170 120 140 118 C120 116 110 120 96 122" fill="none" stroke="#5a1a12" stroke-width="3"/>
+            <path d="M24 164 l12 12 M36 164 l-12 12" stroke="#5a1a12" stroke-width="2.5"/>
+            <circle cx="92" cy="172" r="5" fill="#5a1a12"/><circle cx="152" cy="164" r="5" fill="#5a1a12"/>
+            <circle cx="96" cy="122" r="9" fill="none" stroke="#5a1a12" stroke-width="2"/><circle cx="96" cy="122" r="4.5" fill="#c0392b"/>
+            <circle cx="50" cy="112" r="5" fill="none" stroke="#6b4423" stroke-width="1.5"/><circle cx="100" cy="72" r="5" fill="none" stroke="#6b4423" stroke-width="1.5"/><circle cx="150" cy="60" r="5" fill="none" stroke="#6b4423" stroke-width="1.5"/>
+            <path d="M146 34 v-14 l14 -10 14 10 v14z" fill="#f6ead0" stroke="#5a1a12" stroke-width="1.5"/><rect x="156" y="22" width="8" height="12" fill="#5a1a12"/>
+            <text x="160" y="46" font-size="8" fill="#5a1a12" text-anchor="middle" font-family="Georgia" font-style="italic">Amazon</text>
+            <text x="30" y="192" font-size="7" fill="#5a3a1c" text-anchor="middle" font-family="Georgia" font-style="italic">here you begin</text>
+            <path d="M176 176 l0 -14 M170 169 l12 0 M172 165 l8 8 M180 165 l-8 8" stroke="#6b4423" stroke-width="1.2"/>
+            <text x="30" y="60" font-size="6.5" fill="#6b4423" font-family="Georgia" font-style="italic">the hollow</text>
+            <text x="118" y="100" font-size="6.5" fill="#6b4423" font-family="Georgia" font-style="italic">whispering woods</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>두 시안 모두에 들어 있는 것</h3>
+  <p>위쪽 줄: 목표 회사와 직무, 현재 질문 번호, 공포 게이지(미흡한 답이 쌓이면 차오름). 왼쪽: 내 캠, 마이크 세기, 내가 말한 내용의 실시간 자막. 오른쪽 위: 면접관과 지금 질문. 오른쪽 아래: 출발점에서 목표 회사까지의 길과 현재 위치.</p>
+</div>
