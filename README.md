@@ -1,4 +1,4 @@
-# hackathon-kiroween-app
+# hackathon-kiroween
 
 **Candlelight Interview** (working title) is a web app for developers who want to practice English technical interviews out loud. You name the company you are aiming for, then answer a skull-portrait interviewer in a candlelit manor. Every answer that passes moves you one step along a parchment map toward that company.
 
